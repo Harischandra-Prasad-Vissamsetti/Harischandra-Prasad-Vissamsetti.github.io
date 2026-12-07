@@ -37,6 +37,9 @@ window.PORTFOLIO.profile = {
     email: "h7095892743@gmail.com"
   },
 
+  emailCompose: "gmail",   // "gmail", "outlook" or "mailto"
+  emailSubject: "Portfolio enquiry",
+
   /* RESUME
      Replace the PDF at this path with your own file (same name), or change the
      path here. Nothing else needs to change. */
@@ -89,24 +92,3 @@ window.PORTFOLIO.profile = {
     initialProjectsVisible: 6    // how many project cards show before "View More Projects"
   }
 };
-
-/* ==========================================================================
-   EMAIL BUTTONS (footer and Contact section)
-   A normal email link only works if the visitor's computer has an email app
-   set up. This makes the Email buttons open Gmail's compose window in a new
-   browser tab instead, so they work on any computer. If the browser blocks the
-   new tab, it falls back to the normal email link. You do not need to edit this.
-   ========================================================================== */
-(function () {
-  document.addEventListener("click", function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
-    if (!a) return;
-    var address = decodeURIComponent(a.getAttribute("href").replace(/^mailto:/i, "").split("?")[0]);
-    if (!address) return;
-    e.preventDefault();
-    e.stopPropagation();
-    var url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(address);
-    var win = window.open(url, "_blank");
-    if (win) { win.opener = null; } else { window.location.href = "mailto:" + address; }
-  }, true);
-})();
