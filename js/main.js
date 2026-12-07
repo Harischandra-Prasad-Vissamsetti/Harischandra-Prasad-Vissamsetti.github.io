@@ -116,6 +116,21 @@
   function isUrl(u) { return typeof u === "string" && /^https?:\/\/\S+$/i.test(u.trim()); }
   function isEmail(e) { return typeof e === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim()); }
 
+    /* Email buttons open a compose window in the browser (Gmail by default). */
+  function emailMode() {
+    var m = String(profile.emailCompose || "gmail").toLowerCase();
+    return (m === "outlook" || m === "mailto") ? m : "gmail";
+  }
+  function composeUrl(address, subject, body) {
+    var to = encodeURIComponent(address);
+    var su = encodeURIComponent(subject || profile.emailSubject || "Portfolio enquiry");
+    var bd = body ? "&body=" + encodeURIComponent(body) : "";
+    if (emailMode() === "outlook") return "https://outlook.live.com/mail/0/deeplink/compose?to=" + to + "&subject=" + su + bd;
+    if (emailMode() === "mailto") return "mailto:" + address + "?subject=" + su + bd;
+    return "https://mail.google.com/mail/?view=cm&fs=1&to=" + to + "&su=" + su + bd;
+  }
+  function emailInNewTab() { return emailMode() !== "mailto"; }
+
   /* A link that really opens when configured, and explains itself when it is not. */
   function linkOrNotice(opts) {
     // opts: { url, label, cls, iconName, notice, mailto }
@@ -135,7 +150,7 @@
     if (kind === "github") {
       return linkOrNotice({ ok: isUrl(links.github), url: links.github, label: "GitHub", cls: cls, iconName: "github", notice: "The GitHub link has not been added yet." });
     }
-    return linkOrNotice({ ok: isEmail(links.email), url: "mailto:" + (links.email || "").trim(), mailto: true, label: "Email", cls: cls, iconName: "mail", notice: "The email address has not been added yet." });
+    return linkOrNotice({ ok: isEmail(links.email), url: composeUrl((links.email || "").trim()), mailto: !emailInNewTab(), label: "Email", cls: cls, iconName: "mail", notice: "The email address has not been added yet." });
   }
 
   /* ---------- Data binding for simple text ---------- */
@@ -555,13 +570,13 @@
     var list = $("#contact-list");
     var email = isEmail(links.email);
     [
-      { kind: "email", label: "Email", value: email ? links.email.trim() : "your.email@example.com", ok: email, href: "mailto:" + (links.email || "").trim(), icon: "mail", notice: "The email address has not been added yet." },
+      { kind: "email", label: "Email", value: email ? links.email.trim() : "your.email@example.com", ok: email, href: composeUrl((links.email || "").trim()), icon: "mail", notice: "The email address has not been added yet." },
       { kind: "linkedin", label: "LinkedIn", value: isUrl(links.linkedin) ? links.linkedin.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "") : "linkedin.com/in/your-handle", ok: isUrl(links.linkedin), href: links.linkedin, icon: "linkedin", notice: "The LinkedIn link has not been added yet." },
       { kind: "github", label: "GitHub", value: isUrl(links.github) ? links.github.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "") : "github.com/your-username", ok: isUrl(links.github), href: links.github, icon: "github", notice: "The GitHub link has not been added yet." }
     ].forEach(function (c) {
       var inner = [icon(c.icon), h("span", null, h("span", { class: "contact__label" }, c.label), h("span", { class: "contact__value" }, c.value))];
       list.appendChild(h("li", null, c.ok
-        ? h("a", { class: "contact__item", href: c.href, target: c.kind === "email" ? null : "_blank", rel: c.kind === "email" ? null : "noopener noreferrer" }, inner)
+        ? h("a", { class: "contact__item", href: c.href, target: (c.kind === "email" && !emailInNewTab()) ? null : "_blank", rel: (c.kind === "email" && !emailInNewTab()) ? null : "noopener noreferrer" }, inner)
         : h("button", { type: "button", class: "contact__item", "aria-disabled": "true", onclick: function () { toast(c.notice); } }, inner)));
     });
 
@@ -609,9 +624,10 @@
       if (!isUrl(cfg.endpoint)) {
         // No service connected: be honest, and offer a real fallback.
         if (isEmail(links.email)) {
-          setStatus("This form is not connected to a mail service, so nothing was sent. Opening your email app with your message instead.", "error");
-          window.location.href = "mailto:" + links.email.trim() + "?subject=" + encodeURIComponent(data.subject) +
-            "&body=" + encodeURIComponent(data.message + "\n\nFrom: " + data.name + " (" + data.email + ")");
+          setStatus("This form is not connected to a mail service, so nothing was sent. Opening a compose window with your message instead.", "error");
+          var composeBody = data.message + "\n\nFrom: " + data.name + " (" + data.email + ")";
+          var target = composeUrl(links.email.trim(), data.subject, composeBody);
+          if (emailInNewTab()) window.open(target, "_blank"); else window.location.href = target;
         } else {
           setStatus("This form is not connected to a mail service yet, so your message was not sent. Please reach out on LinkedIn instead.", "error");
         }
