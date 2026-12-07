@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Harischandra Prasad Vissamsetti | Aspiring Data Analyst and Python Developer</title>
+  <meta name="description" content="Portfolio of Harischandra Prasad Vissamsetti, MCA graduate (2025) and aspiring Data Analyst. Python, SQL and Power BI projects, machine learning work, internship and certifications.">
+  <meta name="author" content="Harischandra Prasad Vissamsetti">
+  <meta name="theme-color" content="#0a1226">
+  <meta name="color-scheme" content="dark light">
+  <!-- After publishing, add: <link rel="canonical" href="https://YOUR-USERNAME.github.io/"> -->
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Harischandra Prasad Vissamsetti | Aspiring Data Analyst and Python Developer">
+  <meta property="og:description" content="MCA graduate (2025). Data analytics and machine learning projects, internship and certifications.">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    /* Apply the saved theme before first paint to avoid a flash. */
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Harischandra Prasad Vissamsetti",
+    "jobTitle": "Aspiring Data Analyst and Python Developer",
+    "knowsAbout": ["Python", "SQL", "Data Analytics", "Power BI", "Tableau", "Machine Learning"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="#home" aria-label="Harischandra Prasad Vissamsetti, home">
+        <span class="brand__mark" data-bind="profile.initials">HV</span>
+        <span class="brand__name" data-bind="profile.shortName">Harischandra</span>
+      </a>
+
+      <nav id="site-nav" class="nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#about">About</a></li>
+          <li><a class="nav__link" href="#education">Education</a></li>
+          <li><a class="nav__link" href="#skills">Skills</a></li>
+          <li><a class="nav__link" href="#projects">Projects</a></li>
+          <li><a class="nav__link" href="#internship">Internship</a></li>
+          <li><a class="nav__link" href="#certifications">Certificates</a></li>
+          <li><a class="nav__link" href="#achievements">Achievements</a></li>
+          <li><a class="nav__link" href="#contact">Contact</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm nav__cta" href="#resume" data-resume>Download Resume</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme"></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <h1 id="hero-title" class="hero__title" data-bind="profile.name">Harischandra Prasad Vissamsetti</h1>
+          <p class="hero__headline" data-bind="profile.headline">Aspiring Data Analyst, Python Developer and Frontend Developer</p>
+          <p class="hero__intro" data-bind="profile.intro"></p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#projects">View Projects</a>
+            <a class="btn btn--ghost" href="#resume" data-resume>Download Resume</a>
+          </div>
+          <div class="social" id="hero-social" aria-label="Social links"></div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="portrait" id="portrait"></div>
+        </div>
+      </div>
+      <div class="container"><ul class="highlights" id="hero-highlights"></ul></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section__head">
+          <h2 id="about-title">About me</h2>
+          <p class="section__lead">Where I come from, what I build, and where I'm headed.</p>
+        </header>
+        <div class="about" id="about-body"></div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="section section--alt" aria-labelledby="edu-title">
+      <div class="container">
+        <header class="section__head">
+          <h2 id="edu-title">Education</h2>
+          <p class="section__lead">My academic background, from most recent to earliest.</p>
+        </header>
+        <ol class="edu-list" id="education-list"></ol>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section__head">
+          <h2 id="skills-title">Technical skills</h2>
+          <p class="section__lead">The languages, tools and platforms I work with.</p>
+        </header>
+        <div class="skills" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section section--alt" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section__head">
+          <h2 id="projects-title">Projects</h2>
+          <p class="section__lead">Hands-on work in data analytics and machine learning.</p>
+        </header>
+        <div class="filters" id="project-filters" role="group" aria-label="Filter projects by category"></div>
+        <p class="results-count" id="project-count" role="status" aria-live="polite"></p>
+        <div class="grid grid--projects" id="project-grid"></div>
+        <div class="more" id="project-more"></div>
+      </div>
+    </section>
+
+    <!-- INTERNSHIP -->
+    <section id="internship" class="section" aria-labelledby="internship-title">
+      <div class="container">
+        <header class="section__head">
+          <h2 id="internship-title">Internship experience</h2>
+          <p class="section__lead">Structured, industry-linked learning in data analytics.</p>
+        </header>
+        <ol class="timeline" id="internship-list"></ol>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="section section--alt" aria-labelledby="cert-title">
+      <div class="container">
+        <header class="section__head">
+          <h2 id="cert-title">Certifications</h2>
+          <p class="section__lead">Courses and programs I have completed. Select a certificate to enlarge it.</p>
+        </header>
+        <div class="filters" id="cert-filters" role="group" aria-label="Filter certificates by category"></div>
+        <div class="grid grid--certs" id="cert-grid"></div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="section" aria-labelledby="ach-title">
+      <div class="container">
+        <header class="section__head">
+          <h2 id="ach-title">Achievements</h2>
+          <p class="section__lead">Competitions and recognition beyond the classroom.</p>
+        </header>
+        <div class="grid grid--ach" id="ach-grid"></div>
+      </div>
+    </section>
+
+    <!-- RESUME -->
+    <section id="resume" class="section section--alt" aria-labelledby="resume-title">
+      <div class="container">
+        <div class="resume" id="resume-card" aria-labelledby="resume-title"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section__head">
+          <h2 id="contact-title">Contact</h2>
+          <p class="section__lead" data-bind="profile.contact.intro"></p>
+        </header>
+        <div class="contact">
+          <ul class="contact__list" id="contact-list"></ul>
+
+          <form class="form" id="contact-form" novalidate>
+            <div class="field">
+              <label for="cf-name">Name</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-err">
+              <p class="field__error" id="cf-name-err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="cf-email">Email</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-err">
+              <p class="field__error" id="cf-email-err" aria-live="polite"></p>
+            </div>
+            <div class="field field--full">
+              <label for="cf-subject">Subject</label>
+              <input id="cf-subject" name="subject" type="text" required aria-describedby="cf-subject-err">
+              <p class="field__error" id="cf-subject-err" aria-live="polite"></p>
+            </div>
+            <div class="field field--full">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" rows="6" required aria-describedby="cf-message-err"></textarea>
+              <p class="field__error" id="cf-message-err" aria-live="polite"></p>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="cf-gotcha">Leave this field empty</label>
+              <input id="cf-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="form__actions field--full">
+              <button class="btn btn--primary" type="submit" id="cf-submit">Send message</button>
+              <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">&copy; <span id="year"></span> <span data-bind="profile.name">Harischandra Prasad Vissamsetti</span></p>
+      <div class="social" id="footer-social" aria-label="Social links"></div>
+      <a class="footer__top" href="#home">Back to top</a>
+    </div>
+  </footer>
+
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top" hidden></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Project details window -->
+  <dialog class="dialog" id="project-dialog" aria-labelledby="pd-title">
+    <div class="modal" id="project-modal"></div>
+  </dialog>
+
+  <!-- Certificate image preview -->
+  <dialog class="dialog dialog--lightbox" id="lightbox" aria-label="Image preview">
+    <div class="modal modal--lightbox" id="lightbox-body"></div>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">This portfolio needs JavaScript to display its content. Please enable JavaScript in your browser.</p>
+  </noscript>
+
+  <!-- Data files: edit these to update the site content -->
+  <script src="js/data/profile.js"></script>
+  <script src="js/data/education.js"></script>
+  <script src="js/data/skills.js"></script>
+  <script src="js/data/projects.js"></script>
+  <script src="js/data/internships.js"></script>
+  <script src="js/data/certificates.js"></script>
+  <script src="js/data/achievements.js"></script>
+  <!-- Site logic -->
+  <script src="js/main.js"></script>
+</body>
+</html>
