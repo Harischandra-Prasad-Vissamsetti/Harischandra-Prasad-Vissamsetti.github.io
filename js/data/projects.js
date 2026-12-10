@@ -83,6 +83,7 @@ window.PORTFOLIO.projects = [
     image: "./assets/images/projects/Credit_Card_Fraud_with_Machine Learning.png",
     imageAlt: "",
     demoUrl: "",
+    repoUrl: "https://github.com/Harischandra-Prasad-Vissamsetti/Fraud-Shield-Credit-Card-Fraud-Detection.git"
   }
 
   /* ---- Copy this template for your next project (remove the comment marks) ----
